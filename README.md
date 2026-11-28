@@ -14,7 +14,7 @@ A false positive wastes a call; a false negative misses a potential subscription
 - **Predictors:** 20 original features plus binary target `y`
 - **Target balance:** approximately 88.7% `no` and 11.3% `yes`
 
-The notebook downloads the original UCI archive on first run if the CSV is absent. The CRISP-DM paper is cited in the notebook and linked in References; the raw PDF and dataset archive are not committed to keep the repository lightweight.
+The notebook downloads the original UCI archive on first run if the CSV is absent. The dataset archive is not committed; the notebook downloads the CSV from UCI on first run. The CRISP-DM paper is cited in the notebook and References; no PDF is required to run the analysis.
 
 ## Critical modeling decision: exclude `duration`
 
@@ -25,13 +25,14 @@ The `duration` field records the length of the current call. It is not known bef
 1. **Business understanding:** define the call-cost / missed-opportunity trade-off.
 2. **Data understanding:** inspect types, missing values, `unknown` categories, class balance, duplicates, and feature distributions.
 3. **EDA:** demographic, campaign-history, contact, and macroeconomic plots; numeric correlation heatmap.
-4. **Preprocessing:** stratified train/test split; median imputation and standard scaling for numeric variables; most-frequent imputation and one-hot encoding for categorical variables.
-5. **Leakage control:** preprocessing is encapsulated in scikit-learn pipelines and is fitted within cross-validation folds.
-6. **Models:** K-Nearest Neighbors, Logistic Regression, Decision Tree, and Support Vector Classifier.
-7. **Evaluation:** majority-class dummy baseline, accuracy, precision, recall, F1, ROC-AUC, and average precision (PR-AUC).
-8. **Tuning:** 5-fold stratified cross-validation with ROC-AUC as the primary selection metric. SVC tuning uses a stratified 6,000-row training subset to keep RBF-kernel search practical; the selected configuration is refit on the full training split.
-9. **Interpretation:** logistic-regression coefficients / odds ratios and decision-tree feature importance / top-level rules.
-10. **Recommendations:** propensity ranking, capacity-aware thresholds, contact caps, controlled pilots, and monitoring.
+4. **Inferential statistics:** Pearson chi-square tests for selected categorical predictors; Welch t-tests and Mann–Whitney U tests for numeric predictors; Cramér's V / Cohen's d effect sizes; Benjamini–Hochberg false-discovery-rate adjustment.
+5. **Preprocessing:** stratified train/test split; median imputation and standard scaling for numeric variables; most-frequent imputation and one-hot encoding for categorical variables.
+6. **Leakage control:** preprocessing is encapsulated in scikit-learn pipelines and is fitted within cross-validation folds.
+7. **Models:** K-Nearest Neighbors, Logistic Regression, Decision Tree, and Support Vector Classifier.
+8. **Evaluation:** majority-class dummy baseline, accuracy, precision, recall, F1, ROC-AUC, and average precision (PR-AUC).
+9. **Tuning:** 5-fold stratified cross-validation with ROC-AUC as the primary selection metric. SVC tuning uses a stratified 6,000-row training subset to keep RBF-kernel search practical; the selected configuration is refit on the full training split.
+10. **Interpretation:** logistic-regression coefficients / odds ratios and decision-tree feature importance / top-level rules.
+11. **Recommendations:** propensity ranking, capacity-aware thresholds, contact caps, controlled pilots, and monitoring.
 
 ## Why accuracy is insufficient
 
@@ -71,7 +72,7 @@ Open `notebooks/prompt_III_completed.ipynb` and run all cells from the repositor
 
 ## Findings to report
 
-The notebook computes the results rather than hard-coding expected scores. Use its final holdout table to identify the strongest model, then discuss the precision/recall trade-off. The EDA examines patterns in customer segments, prior campaign outcomes, contact intensity, and macroeconomic indicators. These are historical associations and do not prove causal effects.
+The notebook computes descriptive summaries, formal inferential tests, cross-validation results, and final holdout metrics rather than hard-coding scores. It also prints the leading holdout model and its metrics. Run all cells to generate actual results; do not report unexecuted or assumed scores. The EDA examines patterns in customer segments, prior campaign outcomes, contact intensity, and macroeconomic indicators. These are historical associations and do not prove causal effects.
 
 ## Actionable recommendations
 
